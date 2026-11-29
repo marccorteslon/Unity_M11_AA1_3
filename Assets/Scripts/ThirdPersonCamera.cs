@@ -12,9 +12,19 @@ public class ThirdPersonCamera : MonoBehaviour
     public float maxPitch = 65f;
 
     private float pitch = 15f;
+    private float yaw;
 
     void Start()
     {
+        yaw = cameraPivot.eulerAngles.y;
+
+        pitch = cameraPitch.localEulerAngles.x;
+
+        if (pitch > 180f)
+        {
+            pitch -= 360f;
+        }
+
         Cursor.lockState = CursorLockMode.Locked;
         Cursor.visible = false;
     }
@@ -28,11 +38,13 @@ public class ThirdPersonCamera : MonoBehaviour
 
         Vector2 mouse = Mouse.current.delta.ReadValue();
 
-        cameraPivot.Rotate(Vector3.up * mouse.x *  sensivity, Space.World);
+        yaw += mouse.x * sensivity;
 
         pitch -= mouse.x * sensivity;
         pitch -= Mathf.Clamp(pitch, minPitch, maxPitch);
 
-        cameraPitch.localEulerAngles = new Vector3(pitch, 0f, 0f);
+        cameraPivot.rotation = Quaternion.Euler(0f, yaw, 0f);
+
+        cameraPitch.localRotation = Quaternion.Euler(pitch, 0f, 0f);
     }
 }
