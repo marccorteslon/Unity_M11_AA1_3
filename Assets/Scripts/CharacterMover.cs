@@ -7,6 +7,7 @@ using UnityEngine;
 public class CharacterMover : MonoBehaviour
 {
     public Camera cam;
+    public GenericGun gun;
     public float movementAcceleration;
     public float movementDeceleration;
     Vector3 currentMov;
@@ -38,6 +39,10 @@ public class CharacterMover : MonoBehaviour
         if (gd.grounded && input.Player.Jump.WasPressedThisFrame())
         {
             rb.linearVelocity = transform.up * jumpForce;
+        }
+        if (input.Player.Attack.WasPressedThisFrame()) 
+        {
+            gun.Fire();
         }
     }
     void FixedUpdate()

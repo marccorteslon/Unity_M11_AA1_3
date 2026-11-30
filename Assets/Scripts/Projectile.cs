@@ -10,6 +10,7 @@ public class Projectile : MonoBehaviour
     public LayerMask layers;
     public float collisionForceMultiplier = 2f;
     public float radius = .1f;
+    public GameObject spawnOnCollide;
     [HideInInspector]
     public Rigidbody rb;
 
@@ -41,9 +42,16 @@ public class Projectile : MonoBehaviour
 
     void Hitted(RaycastHit hit)
     {
+        if (spawnOnCollide != null)
+        {
+            GameObject hole = Instantiate(spawnOnCollide, hit.point, Quaternion.LookRotation(hit.normal));
+            hole.transform.SetParent(hit.transform, true);
+        }
+
         if (hit.rigidbody)
         {
-            hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
+            //hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, this.transform.position);
+            hit.rigidbody.AddForceAtPosition(rb.linearVelocity * rb.mass * collisionForceMultiplier, hit.point);
         }
         Destroy(gameObject);
     }

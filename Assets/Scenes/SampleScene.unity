@@ -10162,6 +10162,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   cam: {fileID: 963194227}
+  gun: {fileID: 1780671017}
   movementAcceleration: 3
   movementDeceleration: 10
   speedMovement: 6
